@@ -6,113 +6,267 @@
     'use strict';
 
     // ============================================
-    // Model Pricing Data (per 1K tokens)
-    // ============================================
-    const MODEL_PRICING = {
-        // OpenAI
-        'gpt-4o': { 
-            provider: 'OpenAI', 
-            input: 0.005, 
-            output: 0.015,
-            name: 'GPT-4o'
-        },
-        'gpt-4o-mini': { 
-            provider: 'OpenAI', 
-            input: 0.00015, 
-            output: 0.0006,
-            name: 'GPT-4o Mini'
-        },
-        'gpt-4-turbo': { 
-            provider: 'OpenAI', 
-            input: 0.01, 
-            output: 0.03,
-            name: 'GPT-4 Turbo'
-        },
-        'gpt-4': { 
-            provider: 'OpenAI', 
-            input: 0.03, 
-            output: 0.06,
-            name: 'GPT-4'
-        },
-        'gpt-3.5-turbo': { 
-            provider: 'OpenAI', 
-            input: 0.0005, 
-            output: 0.0015,
-            name: 'GPT-3.5 Turbo'
-        },
-        'o1-preview': { 
-            provider: 'OpenAI', 
-            input: 0.015, 
-            output: 0.06,
-            name: 'o1-preview'
-        },
-        'o1-mini': { 
-            provider: 'OpenAI', 
-            input: 0.003, 
-            output: 0.012,
-            name: 'o1-mini'
-        },
-        
-        // Anthropic
-        'claude-3.5-sonnet': { 
-            provider: 'Anthropic', 
-            input: 0.003, 
-            output: 0.015,
-            name: 'Claude 3.5 Sonnet'
-        },
-        'claude-3-opus': { 
-            provider: 'Anthropic', 
-            input: 0.015, 
-            output: 0.075,
-            name: 'Claude 3 Opus'
-        },
-        'claude-3-haiku': { 
-            provider: 'Anthropic', 
-            input: 0.00025, 
-            output: 0.00125,
-            name: 'Claude 3 Haiku'
-        },
-        
-        // Google
-        'gemini-1.5-pro': { 
-            provider: 'Google', 
-            input: 0.00125, 
-            output: 0.005,
-            name: 'Gemini 1.5 Pro'
-        },
-        'gemini-1.5-flash': { 
-            provider: 'Google', 
-            input: 0.000075, 
-            output: 0.0003,
-            name: 'Gemini 1.5 Flash'
-        },
-        'gemini-2.0-flash': { 
-            provider: 'Google', 
-            input: 0.0001, 
-            output: 0.0004,
-            name: 'Gemini 2.0 Flash'
-        },
-        
-        // Meta (via inference providers)
-        'llama-3.1-405b': { 
-            provider: 'Meta', 
-            input: 0.003, 
-            output: 0.003,
-            name: 'Llama 3.1 405B'
-        },
-        'llama-3.1-70b': { 
-            provider: 'Meta', 
-            input: 0.0008, 
-            output: 0.0008,
-            name: 'Llama 3.1 70B'
-        },
-        'llama-3.1-8b': { 
-            provider: 'Meta', 
-            input: 0.0001, 
-            output: 0.0001,
-            name: 'Llama 3.1 8B'
-        }
-    };
+// Model Pricing Data (per 1K tokens) - Updated January 2026
+// ============================================
+const MODEL_PRICING = {
+    // OpenAI - Latest Models
+    'gpt-4.5-preview': {
+        provider: 'OpenAI',
+        input: 0.075,
+        output: 0.15,
+        name: 'GPT-4.5 Preview'
+    },
+    'gpt-4o': {
+        provider: 'OpenAI',
+        input: 0.0025,
+        output: 0.01,
+        name: 'GPT-4o'
+    },
+    'gpt-4o-mini': {
+        provider: 'OpenAI',
+        input: 0.00015,
+        output: 0.0006,
+        name: 'GPT-4o Mini'
+    },
+    'o1': {
+        provider: 'OpenAI',
+        input: 0.015,
+        output: 0.06,
+        name: 'o1'
+    },
+    'o1-mini': {
+        provider: 'OpenAI',
+        input: 0.003,
+        output: 0.012,
+        name: 'o1-mini'
+    },
+    'o1-pro': {
+        provider: 'OpenAI',
+        input: 0.15,
+        output: 0.60,
+        name: 'o1-pro'
+    },
+    'o3-mini': {
+        provider: 'OpenAI',
+        input: 0.0011,
+        output: 0.0044,
+        name: 'o3-mini'
+    },
+    'gpt-4-turbo': {
+        provider: 'OpenAI',
+        input: 0.01,
+        output: 0.03,
+        name: 'GPT-4 Turbo'
+    },
+    'gpt-3.5-turbo': {
+        provider: 'OpenAI',
+        input: 0.0005,
+        output: 0.0015,
+        name: 'GPT-3.5 Turbo'
+    },
+
+    // Anthropic - Claude Models
+    'claude-3.5-sonnet': {
+        provider: 'Anthropic',
+        input: 0.003,
+        output: 0.015,
+        name: 'Claude 3.5 Sonnet'
+    },
+    'claude-3.5-haiku': {
+        provider: 'Anthropic',
+        input: 0.0008,
+        output: 0.004,
+        name: 'Claude 3.5 Haiku'
+    },
+    'claude-3-opus': {
+        provider: 'Anthropic',
+        input: 0.015,
+        output: 0.075,
+        name: 'Claude 3 Opus'
+    },
+    'claude-3-sonnet': {
+        provider: 'Anthropic',
+        input: 0.003,
+        output: 0.015,
+        name: 'Claude 3 Sonnet'
+    },
+    'claude-3-haiku': {
+        provider: 'Anthropic',
+        input: 0.00025,
+        output: 0.00125,
+        name: 'Claude 3 Haiku'
+    },
+
+    // Google - Gemini Models
+    'gemini-2.0-flash': {
+        provider: 'Google',
+        input: 0.0001,
+        output: 0.0004,
+        name: 'Gemini 2.0 Flash'
+    },
+    'gemini-2.0-flash-lite': {
+        provider: 'Google',
+        input: 0.000075,
+        output: 0.0003,
+        name: 'Gemini 2.0 Flash Lite'
+    },
+    'gemini-1.5-pro': {
+        provider: 'Google',
+        input: 0.00125,
+        output: 0.005,
+        name: 'Gemini 1.5 Pro'
+    },
+    'gemini-1.5-flash': {
+        provider: 'Google',
+        input: 0.000075,
+        output: 0.0003,
+        name: 'Gemini 1.5 Flash'
+    },
+    'gemini-1.5-flash-8b': {
+        provider: 'Google',
+        input: 0.0000375,
+        output: 0.00015,
+        name: 'Gemini 1.5 Flash 8B'
+    },
+
+    // Meta - Llama Models (via API providers like Together, Groq, etc.)
+    'llama-3.3-70b': {
+        provider: 'Meta',
+        input: 0.0008,
+        output: 0.0008,
+        name: 'Llama 3.3 70B'
+    },
+    'llama-3.2-90b-vision': {
+        provider: 'Meta',
+        input: 0.0012,
+        output: 0.0012,
+        name: 'Llama 3.2 90B Vision'
+    },
+    'llama-3.2-11b-vision': {
+        provider: 'Meta',
+        input: 0.00018,
+        output: 0.00018,
+        name: 'Llama 3.2 11B Vision'
+    },
+    'llama-3.2-3b': {
+        provider: 'Meta',
+        input: 0.00006,
+        output: 0.00006,
+        name: 'Llama 3.2 3B'
+    },
+    'llama-3.2-1b': {
+        provider: 'Meta',
+        input: 0.00004,
+        output: 0.00004,
+        name: 'Llama 3.2 1B'
+    },
+    'llama-3.1-405b': {
+        provider: 'Meta',
+        input: 0.003,
+        output: 0.003,
+        name: 'Llama 3.1 405B'
+    },
+    'llama-3.1-70b': {
+        provider: 'Meta',
+        input: 0.0008,
+        output: 0.0008,
+        name: 'Llama 3.1 70B'
+    },
+    'llama-3.1-8b': {
+        provider: 'Meta',
+        input: 0.0001,
+        output: 0.0001,
+        name: 'Llama 3.1 8B'
+    },
+
+    // Mistral
+    'mistral-large': {
+        provider: 'Mistral',
+        input: 0.002,
+        output: 0.006,
+        name: 'Mistral Large'
+    },
+    'mistral-small': {
+        provider: 'Mistral',
+        input: 0.0002,
+        output: 0.0006,
+        name: 'Mistral Small'
+    },
+    'mistral-nemo': {
+        provider: 'Mistral',
+        input: 0.00015,
+        output: 0.00015,
+        name: 'Mistral Nemo'
+    },
+    'codestral': {
+        provider: 'Mistral',
+        input: 0.0002,
+        output: 0.0006,
+        name: 'Codestral'
+    },
+
+    // xAI - Grok
+    'grok-2': {
+        provider: 'xAI',
+        input: 0.002,
+        output: 0.01,
+        name: 'Grok 2'
+    },
+    'grok-2-mini': {
+        provider: 'xAI',
+        input: 0.0002,
+        output: 0.001,
+        name: 'Grok 2 Mini'
+    },
+
+    // DeepSeek
+    'deepseek-v3': {
+        provider: 'DeepSeek',
+        input: 0.00014,
+        output: 0.00028,
+        name: 'DeepSeek V3'
+    },
+    'deepseek-r1': {
+        provider: 'DeepSeek',
+        input: 0.00055,
+        output: 0.00219,
+        name: 'DeepSeek R1'
+    },
+    'deepseek-r1-distill-llama-70b': {
+        provider: 'DeepSeek',
+        input: 0.00023,
+        output: 0.00069,
+        name: 'DeepSeek R1 Distill 70B'
+    },
+
+    // Cohere
+    'command-r-plus': {
+        provider: 'Cohere',
+        input: 0.0025,
+        output: 0.01,
+        name: 'Command R+'
+    },
+    'command-r': {
+        provider: 'Cohere',
+        input: 0.00015,
+        output: 0.0006,
+        name: 'Command R'
+    },
+
+    // Perplexity
+    'sonar-pro': {
+        provider: 'Perplexity',
+        input: 0.003,
+        output: 0.015,
+        name: 'Sonar Pro'
+    },
+    'sonar': {
+        provider: 'Perplexity',
+        input: 0.001,
+        output: 0.001,
+        name: 'Sonar'
+    }
+};
 
     // ============================================
     // DOM Elements
