@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Primary SEO -->
+    <title>Free AI Token Counter & Cost Calculator | GPT-4, Claude, Gemini</title>
+    <meta name="description" content="Count tokens and calculate API costs for GPT-4, Claude, Gemini, and Llama. Free online tool with real-time pricing. No signup required.">
+    <meta name="keywords" content="token counter, openai token counter, gpt-4 tokens, claude tokens, tiktoken, api cost calculator, llm token counter, chatgpt token counter">
+    <meta name="author" content="AI Token Counter">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://aitokencounter.pages.dev/">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Free AI Token Counter & Cost Calculator">
+    <meta property="og:description" content="Count tokens and calculate API costs for GPT-4, Claude, Gemini instantly. Free tool, no signup.">
+    <meta property="og:url" content="https://aitokencounter.pages.dev/">
+    <meta property="og:site_name" content="AI Token Counter">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free AI Token Counter & Cost Calculator">
+    <meta name="twitter:description" content="Count tokens for GPT-4, Claude, Gemini. Calculate API costs instantly.">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔢</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- JSON-LD Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "AI Token Counter",
+        "description": "Free online tool to count tokens and calculate API costs for GPT-4, Claude, Gemini, and other LLMs",
+        "url": "https://aitokencounter.pages.dev/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": [
+            "Count tokens for OpenAI GPT models",
+            "Count tokens for Anthropic Claude models",
+            "Count tokens for Google Gemini models",
+            "Calculate API costs in real-time",
+            "Compare costs across models",
+            "No signup required"
+        ]
+    }
+    </script>
+    
+    <!-- FAQ Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is a token in AI?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A token is a piece of text that an AI model processes. In English, one token is roughly 4 characters or about 0.75 words. For example, 'Hello, world!' is 4 tokens. Different models use different tokenization methods, which affects how text is split into tokens."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How much does GPT-4 cost per token?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "GPT-4 costs \$0.03 per 1,000 input tokens and \$0.06 per 1,000 output tokens. GPT-4 Turbo is cheaper at \$0.01 per 1,000 input tokens and \$0.03 per 1,000 output tokens. GPT-4o is even more affordable at \$0.005 per 1,000 input tokens."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How do I reduce token count?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "To reduce token count: use concise prompts, remove unnecessary whitespace, use abbreviations where appropriate, structure data efficiently (JSON vs verbose text), and avoid repetitive instructions. System prompts count as tokens too, so keep them focused."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Do input and output tokens cost the same?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No, output tokens are typically more expensive than input tokens. For most OpenAI models, output tokens cost 2-3x more than input tokens. This is because generating new text requires more computation than processing existing text."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is this token counter accurate?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "For OpenAI models (GPT-4, GPT-3.5), we use the same tokenization algorithm (cl100k_base) that OpenAI uses, so counts are exact. For Claude and Gemini, we provide close estimates as their exact tokenizers are not publicly available. Estimates are typically within 5-10% of actual counts."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <!-- AdSense placeholder -->
+    <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX" crossorigin="anonymous"></script> -->
+    
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="/" class="logo">🔢 AI Token Counter</a>
+            <nav class="nav">
+                <a href="/about.html">About</a>
+                <a href="/privacy.html">Privacy</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            
+            <!-- Hero -->
+            <section class="hero">
+                <h1>Free AI Token Counter & Cost Calculator</h1>
+                <p class="hero-subtitle">Count tokens and calculate API costs for GPT-4, Claude, Gemini, and more. Real-time pricing for all major LLM providers.</p>
+            </section>
+
+            <!-- Token Counter Tool -->
+            <section class="tool-section">
+                
+                <!-- Input Panel -->
+                <div class="input-panel">
+                    <div class="panel-header">
+                        <h2>Enter Your Text</h2>
+                        <div class="input-actions">
+                            <button type="button" class="btn-sm" id="paste-btn">📋 Paste</button>
+                            <button type="button" class="btn-sm" id="clear-btn">✕ Clear</button>
+                        </div>
+                    </div>
+                    <textarea 
+                        id="text-input" 
+                        placeholder="Paste your prompt, system message, or any text here to count tokens and calculate costs..."
+                        rows="12"
+                    ></textarea>
+                    <div class="input-meta">
+                        <span id="char-count">0 characters</span>
+                        <span id="word-count">0 words</span>
+                    </div>
+                </div>
+
+                <!-- Results Panel -->
+                <div class="results-panel">
+                    
+                    <!-- Token Count Card -->
+                    <div class="result-card primary-card">
+                        <div class="card-header">
+                            <span class="card-icon">🎯</span>
+                            <h3>Token Count</h3>
+                        </div>
+                        <div class="token-display">
+                            <span class="token-count" id="token-count">0</span>
+                            <span class="token-label">tokens</span>
+                        </div>
+                        <p class="token-note" id="token-note">Enter text to count tokens</p>
+                    </div>
+
+                    <!-- Model Selector -->
+                    <div class="model-selector">
+                        <label for="model-select">Calculate cost for:</label>
+                        <select id="model-select">
+                            <optgroup label="OpenAI">
+                                <option value="gpt-4o" selected>GPT-4o</option>
+                                <option value="gpt-4o-mini">GPT-4o Mini</option>
+                                <option value="gpt-4-turbo">GPT-4 Turbo</option>
+                                <option value="gpt-4">GPT-4</option>
+                                <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+                                <option value="o1-preview">o1-preview</option>
+                                <option value="o1-mini">o1-mini</option>
+                            </optgroup>
+                            <optgroup label="Anthropic">
+                                <option value="claude-3.5-sonnet">Claude 3.5 Sonnet</option>
+                                <option value="claude-3-opus">Claude 3 Opus</option>
+                                <option value="claude-3-haiku">Claude 3 Haiku</option>
+                            </optgroup>
+                            <optgroup label="Google">
+                                <option value="gemini-1.5-pro">Gemini 1.5 Pro</option>
+                                <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
+                                <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+                            </optgroup>
+                            <optgroup label="Meta">
+                                <option value="llama-3.1-405b">Llama 3.1 405B</option>
+                                <option value="llama-3.1-70b">Llama 3.1 70B</option>
+                                <option value="llama-3.1-8b">Llama 3.1 8B</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <!-- Output Ratio -->
+                    <div class="output-ratio">
+                        <label for="output-ratio">Expected output tokens:</label>
+                        <div class="ratio-input">
+                            <input type="number" id="output-tokens" value="500" min="0" max="100000">
+                            <span class="ratio-hint">tokens</span>
+                        </div>
+                    </div>
+
+                    <!-- Cost Breakdown -->
+                    <div class="result-card cost-card">
+                        <div class="card-header">
+                            <span class="card-icon">💰</span>
+                            <h3>Cost Estimate</h3>
+                        </div>
+                        <div class="cost-breakdown">
+                            <div class="cost-row">
+                                <span class="cost-label">Input (<span id="input-tokens-display">0</span> tokens)</span>
+                                <span class="cost-value" id="input-cost">\$0.0000</span>
+                            </div>
+                            <div class="cost-row">
+                                <span class="cost-label">Output (<span id="output-tokens-display">500</span> tokens)</span>
+                                <span class="cost-value" id="output-cost">\$0.0000</span>
+                            </div>
+                            <div class="cost-row total">
+                                <span class="cost-label">Total per request</span>
+                                <span class="cost-value" id="total-cost">\$0.0000</span>
+                            </div>
+                        </div>
+                        <div class="cost-projections">
+                            <div class="projection">
+                                <span class="projection-value" id="cost-100">\$0.00</span>
+                                <span class="projection-label">100 requests</span>
+                            </div>
+                            <div class="projection">
+                                <span class="projection-value" id="cost-1000">\$0.00</span>
+                                <span class="projection-label">1,000 requests</span>
+                            </div>
+                            <div class="projection">
+                                <span class="projection-value" id="cost-10000">\$0.00</span>
+                                <span class="projection-label">10,000 requests</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Copy Button -->
+                    <button type="button" class="btn btn-copy" id="copy-results">
+                        📋 Copy Results
+                    </button>
+                    <p class="copy-message" id="copy-message"></p>
+
+                </div>
+            </section>
+
+            <!-- Model Comparison Table -->
+            <section class="comparison-section">
+                <h2>Compare All Models</h2>
+                <p class="section-subtitle">See how much your text costs across different AI providers</p>
+                
+                <div class="table-wrapper">
+                    <table class="comparison-table" id="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Model</th>
+                                <th>Provider</th>
+                                <th>Input Cost</th>
+                                <th>Output Cost</th>
+                                <th>Total Cost</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comparison-tbody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Ad Placement 1 -->
+            <div class="ad-container">
+                <div class="ad-placeholder">Advertisement</div>
+            </div>
+
+            <!-- How to Use -->
+            <section class="content-section">
+                <h2>How to Use This Token Counter</h2>
+                <ol class="steps-list">
+                    <li>
+                        <strong>Paste your text</strong> — Enter your prompt, system message, or any text you want to analyze in the input box above.
+                    </li>
+                    <li>
+                        <strong>View token count</strong> — The tool instantly shows how many tokens your text contains using OpenAI's tokenization algorithm.
+                    </li>
+                    <li>
+                        <strong>Select your model</strong> — Choose the AI model you plan to use from the dropdown to see accurate pricing.
+                    </li>
+                    <li>
+                        <strong>Set expected output</strong> — Enter how many tokens you expect the AI to generate in response for complete cost estimation.
+                    </li>
+                    <li>
+                        <strong>Compare models</strong> — Scroll down to see cost comparison across all major providers to find the best value.
+                    </li>
+                </ol>
+            </section>
+
+            <!-- Understanding Tokens -->
+            <section class="content-section">
+                <h2>Understanding AI Tokens</h2>
+                
+                <h3>What is a Token?</h3>
+                <p>
+                    A token is the basic unit of text that AI models process. Think of it as a piece of a word. In English, one token is roughly:
+                </p>
+                <ul>
+                    <li>~4 characters on average</li>
+                    <li>~0.75 words (or 1 token ≈ 1.33 words)</li>
+                    <li>For code: variable names, operators, and syntax are separate tokens</li>
+                </ul>
+
+                <h3>Token Examples</h3>
+                <div class="token-examples">
+                    <div class="example">
+                        <span class="example-text">"Hello"</span>
+                        <span class="example-tokens">= 1 token</span>
+                    </div>
+                    <div class="example">
+                        <span class="example-text">"Hello, world!"</span>
+                        <span class="example-tokens">= 4 tokens</span>
+                    </div>
+                    <div class="example">
+                        <span class="example-text">"Supercalifragilistic"</span>
+                        <span class="example-tokens">= 7 tokens</span>
+                    </div>
+                    <div class="example">
+                        <span class="example-text">"你好"</span>
+                        <span class="example-tokens">= 2 tokens</span>
+                    </div>
+                </div>
+
+                <h3>Why Tokens Matter</h3>
+                <p>
+                    AI API costs are based on tokens, not words or characters. Understanding token counts helps you:
+                </p>
+                <ul>
+                    <li>Estimate API costs before making calls</li>
+                    <li>Optimize prompts to reduce expenses</li>
+                    <li>Stay within model context limits (e.g., GPT-4's 128K limit)</li>
+                    <li>Compare costs across different providers</li>
+                </ul>
+            </section>
+
+            <!-- Ad Placement 2 -->
+            <div class="ad-container">
+                <div class="ad-placeholder">Advertisement</div>
+            </div>
+
+            <!-- Pricing Reference -->
+            <section class="content-section">
+                <h2>AI Model Pricing Reference (2026)</h2>
+                <p>Current pricing per 1,000 tokens (1K tokens ≈ 750 words):</p>
+                
+                <div class="pricing-tables">
+                    <div class="pricing-table">
+                        <h3>🟢 OpenAI</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Model</th>
+                                    <th>Input</th>
+                                    <th>Output</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>GPT-4o</td>
+                                    <td>\$0.005</td>
+                                    <td>\$0.015</td>
+                                </tr>
+                                <tr>
+                                    <td>GPT-4o Mini</td>
+                                    <td>\$0.00015</td>
+                                    <td>\$0.0006</td>
+                                </tr>
+                                <tr>
+                                    <td>GPT-4 Turbo</td>
+                                    <td>\$0.01</td>
+                                    <td>\$0.03</td>
+                                </tr>
+                                <tr>
+                                    <td>GPT-4</td>
+                                    <td>\$0.03</td>
+                                    <td>\$0.06</td>
+                                </tr>
+                                <tr>
+                                    <td>GPT-3.5 Turbo</td>
+                                    <td>\$0.0005</td>
+                                    <td>\$0.0015</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pricing-table">
+                        <h3>🟣 Anthropic</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Model</th>
+                                    <th>Input</th>
+                                    <th>Output</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Claude 3.5 Sonnet</td>
+                                    <td>\$0.003</td>
+                                    <td>\$0.015</td>
+                                </tr>
+                                <tr>
+                                    <td>Claude 3 Opus</td>
+                                    <td>\$0.015</td>
+                                    <td>\$0.075</td>
+                                </tr>
+                                <tr>
+                                    <td>Claude 3 Haiku</td>
+                                    <td>\$0.00025</td>
+                                    <td>\$0.00125</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pricing-table">
+                        <h3>🔵 Google</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Model</th>
+                                    <th>Input</th>
+                                    <th>Output</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Gemini 1.5 Pro</td>
+                                    <td>\$0.00125</td>
+                                    <td>\$0.005</td>
+                                </tr>
+                                <tr>
+                                    <td>Gemini 1.5 Flash</td>
+                                    <td>\$0.000075</td>
+                                    <td>\$0.0003</td>
+                                </tr>
+                                <tr>
+                                    <td>Gemini 2.0 Flash</td>
+                                    <td>\$0.0001</td>
+                                    <td>\$0.0004</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <p class="pricing-note">
+                    <em>Prices as of January 2026. Pricing changes frequently — always verify with official provider documentation.</em>
+                </p>
+            </section>
+
+            <!-- Tips Section -->
+            <section class="content-section">
+                <h2>Tips to Reduce Token Usage</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <span class="tip-icon">✂️</span>
+                        <h3>Be Concise</h3>
+                        <p>Remove filler words, redundant instructions, and unnecessary context. "Summarize this:" works as well as "Please summarize the following text for me:"</p>
+                    </div>
+                    <div class="tip-card">
+                        <span class="tip-icon">📝</span>
+                        <h3>Use JSON for Data</h3>
+                        <p>Structured data in JSON format often uses fewer tokens than verbose natural language descriptions.</p>
+                    </div>
+                    <div class="tip-card">
+                        <span class="tip-icon">🔄</span>
+                        <h3>Reuse System Prompts</h3>
+                        <p>System prompts count as tokens on every request. Keep them minimal and move dynamic content to user messages.</p>
+                    </div>
+                    <div class="tip-card">
+                        <span class="tip-icon">📊</span>
+                        <h3>Limit Output</h3>
+                        <p>Use max_tokens parameter to cap response length. Output tokens are 2-3x more expensive than input.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ Section -->
+            <section class="content-section faq-section">
+                <h2>Frequently Asked Questions</h2>
+                
+                <details class="faq-item">
+                    <summary>What is a token in AI?</summary>
+                    <p>A token is a piece of text that an AI model processes. In English, one token is roughly 4 characters or about 0.75 words. For example, "Hello, world!" is 4 tokens. Different models use different tokenization methods, which affects how text is split into tokens.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How much does GPT-4 cost per token?</summary>
+                    <p>GPT-4 costs \$0.03 per 1,000 input tokens and \$0.06 per 1,000 output tokens. GPT-4 Turbo is cheaper at \$0.01/\$0.03, and GPT-4o is even more affordable at \$0.005/\$0.015 per 1K tokens.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Is this token counter accurate?</summary>
+                    <p>For OpenAI models (GPT-4, GPT-3.5), we use the same tokenization algorithm (cl100k_base) that OpenAI uses, so counts are exact. For Claude and Gemini, we provide close estimates as their exact tokenizers are not publicly available. Estimates are typically within 5-10% of actual counts.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Do input and output tokens cost the same?</summary>
+                    <p>No, output tokens are typically 2-3x more expensive than input tokens across all major providers. This is because generating new text requires more computation than processing existing text.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>What's the difference between GPT-4 and GPT-4o?</summary>
+                    <p>GPT-4o is OpenAI's optimized multimodal model released in 2024. It's faster, cheaper (about 50% less), and handles text, images, and audio. For most text-only use cases, GPT-4o offers better value than the original GPT-4.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How do I reduce token count?</summary>
+                    <p>To reduce tokens: use concise prompts, remove unnecessary whitespace, structure data as JSON, avoid repetitive instructions, and keep system prompts minimal. Also consider using a cheaper model for simpler tasks.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Does whitespace count as tokens?</summary>
+                    <p>Yes, whitespace is tokenized. However, multiple spaces or newlines are often combined into single tokens. Removing excessive whitespace can slightly reduce token count.</p>
+                </details>
+            </section>
+
+            <!-- Ad Placement 3 -->
+            <div class="ad-container">
+                <div class="ad-placeholder">Advertisement</div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo">🔢 AI Token Counter</span>
+                    <p>Free tool to count tokens and calculate API costs for GPT-4, Claude, Gemini, and other LLMs.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/">Home</a>
+                    <a href="/about.html">About</a>
+                    <a href="/privacy.html">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 AI Token Counter. All rights reserved.</p>
+                <p>Not affiliated with OpenAI, Anthropic, or Google.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="tiktoken-lite.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

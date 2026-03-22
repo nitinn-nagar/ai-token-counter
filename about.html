@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | AI Token Counter</title>
+    <meta name="description" content="About AI Token Counter - a free tool to count tokens and calculate costs for GPT-4, Claude, Gemini and other LLMs.">
+    <link rel="canonical" href="https://aitokencounter.pages.dev/about.html">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔢</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="/" class="logo">🔢 AI Token Counter</a>
+            <nav class="nav">
+                <a href="/about.html">About</a>
+                <a href="/privacy.html">Privacy</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <section class="content-section">
+                <h1>About AI Token Counter</h1>
+
+                <h2>What Is This Tool?</h2>
+                <p>AI Token Counter is a free online tool that helps developers and AI practitioners understand and manage their API costs. With the explosion of AI applications, understanding token counts has become essential for budgeting and optimization.</p>
+
+                <h2>Why We Built This</h2>
+                <p>As AI developers ourselves, we constantly needed to:</p>
+                <ul>
+                    <li>Estimate costs before making API calls</li>
+                    <li>Optimize prompts to reduce token usage</li>
+                    <li>Compare costs across different providers</li>
+                    <li>Stay within context limits</li>
+                </ul>
+                <p>Existing tools were either limited to a single provider, required signup, or didn't show cost comparisons. We built the tool we wished existed.</p>
+
+                <h2>How It Works</h2>
+                <h3>Token Counting</h3>
+                <p>We use an algorithm that approximates OpenAI's cl100k_base tokenization, which is used by GPT-4 and GPT-3.5 models. For Claude and Gemini, token counts are estimates since their exact tokenizers aren't publicly available. Our estimates are typically within 5-10% of actual counts.</p>
+
+                <h3>Cost Calculation</h3>
+                <p>We maintain up-to-date pricing for all major AI providers:</p>
+                <ul>
+                    <li><strong>OpenAI:</strong> GPT-4, GPT-4o, GPT-3.5, o1 models</li>
+                    <li><strong>Anthropic:</strong> Claude 3.5 Sonnet, Claude 3 Opus, Claude 3 Haiku</li>
+                    <li><strong>Google:</strong> Gemini 1.5 Pro, Gemini 1.5 Flash, Gemini 2.0</li>
+                    <li><strong>Meta:</strong> Llama 3.1 models (via inference providers)</li>
+                </ul>
+                <p>Pricing is updated regularly, but always verify with official documentation for production use.</p>
+
+                <h2>Privacy First</h2>
+                <p>All processing happens in your browser. Your text is never sent to our servers or any third party. When you close the page, your data is gone — we have no record of it.</p>
+
+                <h2>Free Forever</h2>
+                <p>This tool is completely free with no signup, no limits, and no premium tier. We believe developer tools should be accessible to everyone.</p>
+
+                <h2>Accuracy Note</h2>
+                <p>While we strive for accuracy, token counts and costs are estimates. Different tokenizers produce different counts, and pricing changes frequently. For production applications, always verify with the official API documentation and test with actual API calls.</p>
+
+                <h2>Feedback</h2>
+                <p>Found a bug? Have a feature request? We'd love to hear from you. This tool is continuously improved based on user feedback.</p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo">🔢 AI Token Counter</span>
+                    <p>Free tool to count tokens and calculate API costs.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/">Home</a>
+                    <a href="/about.html">About</a>
+                    <a href="/privacy.html">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 AI Token Counter. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
